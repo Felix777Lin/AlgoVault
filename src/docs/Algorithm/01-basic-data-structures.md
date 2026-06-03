@@ -1,4 +1,4 @@
-﻿---
+---
 title: 基础数据结构
 createTime: 2026/06/03
 permalink: /Algorithm/01-basic-data-structures/
@@ -7,7 +7,7 @@ permalink: /Algorithm/01-basic-data-structures/
 
 ### 链表
 ```cpp
-...
+...123
 
 ```
 
