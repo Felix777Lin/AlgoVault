@@ -1,7 +1,8 @@
 ---
-title: 博弈论
+title: 十二、博弈论
 createTime: 2026/06/06
 permalink: /Algorithm/12-game-theory/
+comment: true
 ---
 ## 十二、博弈论
 

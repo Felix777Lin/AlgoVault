@@ -1,7 +1,8 @@
 ---
-title: 图论
+title: 八、图论
 createTime: 2026/06/06
 permalink: /Algorithm/08-graph-theory/
+comment: true
 ---
 ## 八、图论
 
@@ -53,7 +54,7 @@ permalink: /Algorithm/08-graph-theory/
 
 ### 连通分量
 
-#### Tarjan (强连通 / 缩点)
+#### Tarjan （强连通 / 缩点）
 ```cpp
 ...
 

@@ -1,7 +1,8 @@
 ---
-title: 基础数据结构
+title: 一、基础数据结构
 createTime: 2026/06/06
 permalink: /Algorithm/01-basic-data-structures/
+comment: true
 ---
 ## 一、基础数据结构
 

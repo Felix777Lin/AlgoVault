@@ -1,7 +1,8 @@
 ---
-title: 数论
+title: 四、数论
 createTime: 2026/06/06
 permalink: /Algorithm/04-number-theory/
+comment: true
 ---
 ## 四、数论
 
@@ -12,14 +13,14 @@ permalink: /Algorithm/04-number-theory/
 
 ```
 
-### 欧几里得 (gcd)
+### 欧几里得 （gcd）
 ```cpp
 ...
 
 
 ```
 
-### 扩展欧几里得 (exgcd)
+### 扩展欧几里得 （exgcd）
 ```cpp
 ...
 
@@ -47,7 +48,7 @@ permalink: /Algorithm/04-number-theory/
 
 ```
 
-### 中国剩余定理 (CRT/exCRT)
+### 中国剩余定理 （CRT/exCRT）
 ```cpp
 ...
 

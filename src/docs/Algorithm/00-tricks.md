@@ -2,6 +2,7 @@
 title: 零、编程技巧相关操作
 createTime: 2026/06/06
 permalink: /Algorithm/00-tricks/
+comment: true
 ---
 ## 零、编程技巧相关操作
 
@@ -11,7 +12,7 @@ permalink: /Algorithm/00-tricks/
 
 **描述**：高效读取整型输入，适用于大数据量场景。
 
-**代码：**
+**代码：123**
 ```cpp
 int read() {
   int x = 0, w = 1;

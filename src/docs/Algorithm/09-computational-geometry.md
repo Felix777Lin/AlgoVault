@@ -1,7 +1,8 @@
 ---
-title: 计算几何
+title: 九、计算几何
 createTime: 2026/06/06
 permalink: /Algorithm/09-computational-geometry/
+comment: true
 ---
 ## 九、计算几何
 

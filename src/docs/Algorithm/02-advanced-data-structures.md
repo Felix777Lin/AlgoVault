@@ -1,7 +1,8 @@
 ---
-title: 高级数据结构
+title: 二、高级数据结构
 createTime: 2026/06/06
 permalink: /Algorithm/02-advanced-data-structures/
+comment: true
 ---
 ## 二、高级数据结构
 
@@ -12,7 +13,7 @@ permalink: /Algorithm/02-advanced-data-structures/
 
 ```
 
-### 树状数组 (BIT)
+### 树状数组 （BIT）
 ```cpp
 ...
 
@@ -39,13 +40,13 @@ permalink: /Algorithm/02-advanced-data-structures/
 
 ```
 
-### 哈希表 (unordered_map)
+### 哈希表 （unordered_map）
 ```cpp
 
 
 ```
 
-### 字典树 (Trie)（前缀树）
+### 字典树 （Trie）（前缀树）
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;

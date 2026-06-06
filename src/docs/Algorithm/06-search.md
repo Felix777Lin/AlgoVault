@@ -1,7 +1,8 @@
 ---
-title: 搜索
+title: 六、搜索
 createTime: 2026/06/06
 permalink: /Algorithm/06-search/
+comment: true
 ---
 ## 六、搜索
 

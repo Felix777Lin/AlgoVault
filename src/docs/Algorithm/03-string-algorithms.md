@@ -1,7 +1,8 @@
 ---
-title: 字符串算法
+title: 三、字符串算法
 createTime: 2026/06/06
 permalink: /Algorithm/03-string-algorithms/
+comment: true
 ---
 ## 三、字符串算法
 
@@ -40,7 +41,7 @@ permalink: /Algorithm/03-string-algorithms/
 
 ```
 
-### 后缀自动机 (SAM)
+### 后缀自动机 （SAM）
 ```cpp
 ...
 
