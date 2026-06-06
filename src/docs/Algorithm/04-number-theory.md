@@ -1,6 +1,6 @@
 ---
 title: 数论
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/04-number-theory/
 ---
 ## 四、数论
@@ -9,11 +9,13 @@ permalink: /Algorithm/04-number-theory/
 ```cpp
 ...
 
+
 ```
 
 ### 欧几里得 (gcd)
 ```cpp
 ...
+
 
 ```
 
@@ -21,11 +23,13 @@ permalink: /Algorithm/04-number-theory/
 ```cpp
 ...
 
+
 ```
 
-### 篮质数（埃氏 / 欧拉筛）
+### 筛质数（埃氏 / 欧拉筛）
 ```cpp
 ...
+
 
 ```
 
@@ -33,11 +37,13 @@ permalink: /Algorithm/04-number-theory/
 ```cpp
 ...
 
+
 ```
 
 ### 逆元
 ```cpp
 ...
+
 
 ```
 
@@ -45,17 +51,20 @@ permalink: /Algorithm/04-number-theory/
 ```cpp
 ...
 
+
 ```
 
 ### 莫比乌斯反演
 ```cpp
 ...
 
+
 ```
 
 ### 大数取模
 ```cpp
 ...
+
 
 ```
 

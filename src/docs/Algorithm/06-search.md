@@ -1,6 +1,6 @@
 ---
 title: 搜索
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/06-search/
 ---
 ## 六、搜索
@@ -9,11 +9,13 @@ permalink: /Algorithm/06-search/
 ```cpp
 ...
 
+
 ```
 
 ### BFS 广搜
 ```cpp
 ...
+
 
 ```
 
@@ -21,11 +23,13 @@ permalink: /Algorithm/06-search/
 ```cpp
 ...
 
+
 ```
 
 ### 迭代加深 IDA*
 ```cpp
 ...
+
 
 ```
 
@@ -33,11 +37,13 @@ permalink: /Algorithm/06-search/
 ```cpp
 ...
 
+
 ```
 
 ### 剪枝优化
 ```cpp
 ...
+
 
 ```
 

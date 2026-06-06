@@ -1,6 +1,6 @@
 ---
 title: 排序专题
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/11-sorting/
 ---
 ## 十一、排序专题
@@ -21,6 +21,7 @@ void InsertSort(int a[], int n) {
         a[j + 1] = tmp; // 插入tmp到正确位置
     }
 }
+
 
 ```
 
@@ -50,6 +51,7 @@ void InsertSort(int A[], int n) {
     }
 }
 
+
 ```
 
 ### 希尔排序
@@ -75,6 +77,7 @@ void ShellSort(int A[], int n) {
     }
 }
 
+
 ```
 
 ### 冒泡排序
@@ -84,7 +87,7 @@ void BubbleSort(int A[], int n) {
     for (int i = 0; i < n - 1; i++) {
         bool flag = false;  // 表示本趟冒泡是否发生交换的标志
         // 一趟冒泡过程（从后往前对比相邻元素）
-        for (int j = n - 1; j > i; j--) {  
+        for (int j = n - 1; j > i; j--) {
             if (A[j - 1] > A[j]) {  // 若为逆序
                 swap(A[j - 1], A[j]);  // 交换
                 flag = true;
@@ -94,6 +97,7 @@ void BubbleSort(int A[], int n) {
             return;
     }
 }
+
 
 ```
 
@@ -121,6 +125,7 @@ void QuickSort(int A[], int low, int high) {
     }
 }
 
+
 ```
 
 ### 简单选择排序
@@ -134,6 +139,7 @@ void SelectSort(int A[], int n) {
         if (min != i) swap(A[i], A[min]);
     }
 }
+
 
 ```
 
@@ -170,6 +176,7 @@ void HeapSort(int A[], int len) {
     }
 }
 
+
 ```
 
 ### 归并排序
@@ -189,7 +196,7 @@ void Merge(int A[], int low, int mid, int high, int B[]) {
     }
     // 处理剩余元素
     while (i <= mid) A[k++] = B[i++];
-    while (j <= high)A[k++] = B[j++];
+    while (j <= high) A[k++] = B[j++];
 }
 
 // 归并排序主函数
@@ -201,6 +208,7 @@ void MergeSort(int A[], int low, int high, int B[]) {
         Merge(A, low, mid, high, B);      // 归并操作
     }
 }
+
 
 ```
 
@@ -225,11 +233,13 @@ void CountSort(ElemType A[], ElemType B[], int n, int k) {
     }
 }
 
+
 ```
 
 ### 基数排序
 ```cpp
 ...
+
 
 ```
 
@@ -237,11 +247,13 @@ void CountSort(ElemType A[], ElemType B[], int n, int k) {
 ```cpp
 ...
 
+
 ```
 
 ### 败者树
 ```cpp
 ...
+
 
 ```
 
@@ -249,10 +261,14 @@ void CountSort(ElemType A[], ElemType B[], int n, int k) {
 ```cpp
 ...
 
+
 ```
 
 ### 最佳归并树
 ```cpp
 ...
 
+
 ```
+
+---

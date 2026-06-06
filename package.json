@@ -5,11 +5,11 @@
   "packageManager": "pnpm@10.11.1",
   "type": "module",
   "scripts": {
-    "dev": "vuepress dev src --host localhost --clean-cache",
+    "dev": "node scripts/dev.js",
+    "dev:nosync": "vuepress dev src --host localhost --clean-cache",
     "build": "vuepress build src",
     "clean": "vuepress clean src",
-    "sync:feishu": "node scripts/sync-feishu-cli.js",
-    "dev:feishu": "concurrently \"vuepress dev src --host localhost --clean-cache\" \"node scripts/sync-feishu-cli.js\""
+    "sync:feishu": "node scripts/sync-feishu-cli.js"
   },
   "dependencies": {
     "mermaid": "^11.4.1",

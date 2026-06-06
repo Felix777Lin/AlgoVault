@@ -1,6 +1,6 @@
 ---
 title: 计算几何
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/09-computational-geometry/
 ---
 ## 九、计算几何
@@ -9,11 +9,13 @@ permalink: /Algorithm/09-computational-geometry/
 ```cpp
 ...
 
+
 ```
 
 ### 凸包
 ```cpp
 ...
+
 
 ```
 
@@ -21,11 +23,13 @@ permalink: /Algorithm/09-computational-geometry/
 ```cpp
 ...
 
+
 ```
 
 ### 多边形面积
 ```cpp
 ...
+
 
 ```
 

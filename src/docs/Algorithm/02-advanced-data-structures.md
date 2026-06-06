@@ -1,6 +1,6 @@
 ---
 title: 高级数据结构
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/02-advanced-data-structures/
 ---
 ## 二、高级数据结构
@@ -9,11 +9,13 @@ permalink: /Algorithm/02-advanced-data-structures/
 ```cpp
 ...
 
+
 ```
 
 ### 树状数组 (BIT)
 ```cpp
 ...
+
 
 ```
 
@@ -21,21 +23,25 @@ permalink: /Algorithm/02-advanced-data-structures/
 ```cpp
 ...
 
+
 ```
 
 ### 平衡树
 ```cpp
 ...
 
+
 ```
 
 ### ST 表（RMQ）
-```cpp {wrap}
+```cpp
+
 
 ```
 
 ### 哈希表 (unordered_map)
 ```cpp
+
 
 ```
 
@@ -115,17 +121,20 @@ public:
     }
 };
 
+
 ```
 
 ### 后缀数组
 ```cpp
 ...
 
+
 ```
 
 ### 块状分块
 ```cpp
 ...
+
 
 ```
 

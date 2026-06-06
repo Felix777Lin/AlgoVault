@@ -1,6 +1,6 @@
 ---
 title: 字符串算法
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/03-string-algorithms/
 ---
 ## 三、字符串算法
@@ -9,11 +9,13 @@ permalink: /Algorithm/03-string-algorithms/
 ```cpp
 ...
 
+
 ```
 
 ### Manacher（回文串）
 ```cpp
 ...
+
 
 ```
 
@@ -21,11 +23,13 @@ permalink: /Algorithm/03-string-algorithms/
 ```cpp
 ...
 
+
 ```
 
 ### AC 自动机
 ```cpp
 ...
+
 
 ```
 
@@ -33,11 +37,13 @@ permalink: /Algorithm/03-string-algorithms/
 ```cpp
 ...
 
+
 ```
 
 ### 后缀自动机 (SAM)
 ```cpp
 ...
+
 
 ```
 

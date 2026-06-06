@@ -1,6 +1,6 @@
 ---
 title: 组合数学
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/05-combinatorics/
 ---
 ## 五、组合数学
@@ -9,11 +9,13 @@ permalink: /Algorithm/05-combinatorics/
 ```cpp
 ...
 
+
 ```
 
 ### 卡特兰数
 ```cpp
 ...
+
 
 ```
 
@@ -21,11 +23,13 @@ permalink: /Algorithm/05-combinatorics/
 ```cpp
 ...
 
+
 ```
 
 ### 卢卡斯定理
 ```cpp
 ...
+
 
 ```
 

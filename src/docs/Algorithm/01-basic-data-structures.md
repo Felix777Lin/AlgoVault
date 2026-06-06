@@ -1,6 +1,6 @@
 ---
 title: 基础数据结构
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/01-basic-data-structures/
 ---
 ## 一、基础数据结构
@@ -9,11 +9,13 @@ permalink: /Algorithm/01-basic-data-structures/
 ```cpp
 ...123
 
+
 ```
 
 ### 栈
 ```cpp
 ...
+
 
 ```
 
@@ -21,17 +23,20 @@ permalink: /Algorithm/01-basic-data-structures/
 ```cpp
 ...
 
+
 ```
 
 ### 双端队列
 ```cpp
 ...
 
+
 ```
 
 ### 并查集
 ```cpp
 ...
+
 
 ```
 
@@ -59,16 +64,17 @@ struct Cmp {
 
 // 自定义堆
 priority_queue<Node, vector<Node>, Cmp> heap;
+
 ```
 
 ### 哈夫曼树&WPL（最短带权路径长度）
-```cpp {wrap}
-#include <bits/stdc++.h)
+```cpp
+#include <bits/stdc++.h>
 using namespace std;
 // 哈夫曼 最小代价 模板（必背）
 // 功能：传入数组，返回最小合并总代价
 int huffman(vector<int>& nums) {
-    // 必须小根堆，因为越小的树放在越下面，被加的次数才会多 
+    // 必须小根堆，因为越小的树放在越下面，被加的次数才会多
     priority_queue<int, vector<int>, greater<int>> heap;
     // 1. 全部入堆
     for (int x : nums) heap.push(x);
@@ -86,11 +92,13 @@ int huffman(vector<int>& nums) {
     }
     return total;
 }
+
 ```
 
 ### 单调栈
 ```cpp
 ...
+
 
 ```
 
@@ -98,12 +106,13 @@ int huffman(vector<int>& nums) {
 ```cpp
 ...
 
+
 ```
 
 ### 图
 
 注：（该模板可以适配大部分题目）
-```java {wrap}
+```cpp
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -174,26 +183,27 @@ Graph *createGraph(const vector<vector<int>> &matrix)
     }
     return G;
 }
+
 ```
 
 #### 图-BFS
-```cpp {wrap}
+```cpp
 // 图的 BFS：从指定节点 start 出发遍历
 void bfs(Node* start) {
     if (!start) return;
-    
+
     queue<Node*> q;           // 队列
     unordered_set<Node*> vis; // 去重
-    
+
     q.push(start);
     vis.insert(start);
-    
+
     while (!q.empty()) {
         Node* cur = q.front();
         q.pop();
-        
+
         cout << cur->id << " "; // 遍历到当前节点
-        
+
         // 遍历所有邻居
         for (Node* next : cur->nexts) {
             if (!vis.count(next)) {
@@ -203,22 +213,24 @@ void bfs(Node* start) {
         }
     }
 }
+
 ```
 
 #### 图-DFS
-```sql {wrap}
+```cpp
 // 图的 DFS：从指定节点 start 出发遍历
 void dfs(Node* start, unordered_set<Node*>& vis) {
     if (!start || vis.count(start)) return;
-    
+
     vis.insert(start);
     cout << start->id << " "; // 遍历当前节点
-    
+
     // 递归走所有邻居
     for (Node* next : start->nexts) {
         dfs(next, vis);
     }
 }
+
 ```
 
 ---

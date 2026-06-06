@@ -9,7 +9,7 @@ interface NavItem {
 
 const navbar: NavItem[] = [
   { text: '首页', link: '/' },
-  { text: '算法模板', link: '/Algorithm/01-basic-data-structures/' },
+  { text: '算法模板', link: '/Algorithm/00-tricks/' },
 ]
 
 const sidebar = {
@@ -17,6 +17,7 @@ const sidebar = {
     {
       text: '算法模板',
       items: [
+        { text: '零、编程技巧',     link: '/Algorithm/00-tricks/' },
         { text: '一、基础数据结构', link: '/Algorithm/01-basic-data-structures/' },
         { text: '二、高级数据结构', link: '/Algorithm/02-advanced-data-structures/' },
         { text: '三、字符串算法',   link: '/Algorithm/03-string-algorithms/' },
@@ -28,6 +29,7 @@ const sidebar = {
         { text: '九、计算几何',     link: '/Algorithm/09-computational-geometry/' },
         { text: '十、贪心',         link: '/Algorithm/10-greedy/' },
         { text: '十一、排序',       link: '/Algorithm/11-sorting/' },
+        { text: '十二、博弈论',     link: '/Algorithm/12-game-theory/' },
       ],
     },
   ],

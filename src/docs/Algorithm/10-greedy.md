@@ -1,6 +1,6 @@
 ---
 title: 常用贪心 & 构造
-createTime: 2026/06/03
+createTime: 2026/06/06
 permalink: /Algorithm/10-greedy/
 ---
 ## 十、常用贪心 & 构造
@@ -9,10 +9,14 @@ permalink: /Algorithm/10-greedy/
 ```cpp
 ...
 
+
 ```
 
 ### 排序贪心
 ```cpp
 ...
 
+
 ```
+
+---
