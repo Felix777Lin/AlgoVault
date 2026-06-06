@@ -52,6 +52,22 @@ export default defineUserConfig({
 
     appearance: true,
 
+    comment: {
+      provider: 'Giscus',
+      repo: 'Felix777Lin/AlgoVault',
+      repoId: 'R_kgDOSv_gGg',
+      category: 'Q&A',
+      categoryId: 'DIC_kwDOSv_gGs4C-n5u',
+      mapping: 'pathname',
+      strict: '0',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      theme: 'preferred_color_scheme',
+      lang: 'zh-CN',
+      loading: 'lazy',
+    },
+
     markdown: {
       codeTree: true,
       annotation: true,
