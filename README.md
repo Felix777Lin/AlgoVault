@@ -190,7 +190,7 @@ pnpm check
 pnpm dev
 ```
 
-该命令先执行一次飞书同步，再启动 VuePress 开发服务器（`vuepress dev src --host localhost --clean-cache`）。默认端口为 VuePress 的 8080，脚本未显式指定端口，访问 http://localhost:8080 即可。
+该命令先执行一次飞书同步，再启动 VuePress 开发服务器（`vuepress dev src --host localhost --clean-cache`）。默认端口为 VuePress 的 8080，脚本未显式指定端口，访问 http://localhost:8080/AlgoVault/ 即可（`base` 为 `/AlgoVault/`）。
 
 未配置 `scripts/sync.config.json` 或其中 `docs` 为空时，同步会输出 `ERROR: 同步配置中没有文档…`，随后开发服务器仍会正常启动。只想预览本地内容时可用：
 
