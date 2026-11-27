@@ -1,7 +1,7 @@
 ---
 title: 七、动态规划 DP
 createTime: 2026/06/06
-permalink: /Algorithm/07-动态规划-dp/
+permalink: /Algorithm/07-dynamic-programming/
 comment: true
 ---
 ## 七、动态规划 DP

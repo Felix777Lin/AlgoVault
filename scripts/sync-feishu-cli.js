@@ -1,10 +1,12 @@
 import { exec } from 'child_process';
+import { createHash } from 'node:crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { config } from 'dotenv';
-config();
+config({ quiet: true });
 
-const ROOT_DIR = path.dirname(import.meta.url).replace('file:///', '');
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = path.join(ROOT_DIR, '../src/docs/Algorithm');
 const HOME_DIR = path.join(ROOT_DIR, '../src/home');
 const CACHE_DIR = path.join(ROOT_DIR, '../.cache');
@@ -21,9 +23,11 @@ const SLUG_MAP = {
   '组合数学': 'combinatorics',
   '搜索': 'search',
   '动态规划': 'dynamic-programming',
+  '动态规划-dp': 'dynamic-programming',
   '图论': 'graph-theory',
   '计算几何': 'computational-geometry',
   '贪心': 'greedy',
+  '常用贪心--构造': 'greedy',
   '排序': 'sorting',
   '排序专题': 'sorting',
   '博弈论': 'game-theory',
@@ -36,8 +40,7 @@ const execute = (cmd) => new Promise((resolve, reject) => {
 });
 
 function md5(str) {
-  const crypto = require('crypto');
-  return crypto.createHash('md5').update(str, 'utf8').digest('hex');
+  return createHash('md5').update(str, 'utf8').digest('hex');
 }
 
 async function ensureCacheDir() {
@@ -74,18 +77,20 @@ async function writeCache(url, content) {
   } catch {}
 }
 
-async function fetchDoc(url, profile = 'algovault') {
-  const cached = await readCache(url);
-  if (cached) {
-    console.log('  (使用缓存)');
-    return cached;
+async function fetchDoc(url, profile = 'algovault', options = {}) {
+  if (options.useCache) {
+    const cached = await readCache(url);
+    if (cached) {
+      console.log('  (使用缓存)');
+      return cached;
+    }
   }
 
   try {
     const { stdout } = await execute(`lark-cli docs +fetch --doc "${url}" --format json --profile ${profile}`);
     const result = JSON.parse(stdout);
     const content = result.ok && result.data?.markdown ? result.data.markdown : null;
-    if (content) await writeCache(url, content);
+    if (content && options.useCache) await writeCache(url, content);
     return content;
   } catch (err) {
     console.error('ERROR: 获取文档失败:', err.stderr || err.error?.message);
@@ -120,9 +125,12 @@ function titleToSlug(title) {
   return SLUG_MAP[cleanTitle] || (cleanTitle || 'untitled');
 }
 
-function splitByH2(content) {
+function todayString() {
   const now = new Date();
-  const time = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+  return `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function splitByH2(content) {
   const lines = content.split('\n');
   const sections = [];
   let currentTitle = null, currentLines = [];
@@ -142,10 +150,32 @@ function splitByH2(content) {
   return sections.map(({ title, body }) => {
     const num = parseSectionNumber(title);
     const slug = titleToSlug(title);
-    const fileName = num !== null ? `${String(num).padStart(2, '0')}-${slug}` : slug;
-    const frontmatter = `---\ntitle: ${title}\ncreateTime: ${time}\npermalink: /Algorithm/${fileName}/\ncomment: true\n---\n`;
-    return { fileName: `${fileName}.md`, content: frontmatter + body.trim() + '\n' };
+    const baseName = num !== null ? `${String(num).padStart(2, '0')}-${slug}` : slug;
+    return { title, baseName, body: body.trim() };
   });
+}
+
+// 读取已有页面的 createTime，保证同步时不会把创建时间改成当天
+async function readCreateTime(filePath) {
+  try {
+    const existing = await fs.readFile(filePath, 'utf-8');
+    const match = existing.match(/^---\n[\s\S]*?^createTime:\s*(.+?)\s*$/m);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+// 原子写入：先写临时文件再重命名，避免中断留下半截文件
+async function writeFileAtomic(filePath, content) {
+  const tmpPath = `${filePath}.tmp`;
+  await fs.writeFile(tmpPath, content, 'utf-8');
+  await fs.rename(tmpPath, filePath);
+}
+
+function buildPageContent(section, createTime) {
+  const frontmatter = `---\ntitle: ${section.title}\ncreateTime: ${createTime}\npermalink: /Algorithm/${section.baseName}/\ncomment: true\n---\n`;
+  return frontmatter + section.body + '\n';
 }
 
 async function getExistingFiles() {
@@ -166,28 +196,39 @@ async function fileContentEquals(filePath, content) {
   }
 }
 
-async function syncAlgorithm(url) {
+async function syncAlgorithm(url, options = {}) {
   console.time('同步耗时');
-  const content = await fetchDoc(url);
+  const content = options.content !== undefined ? options.content : await fetchDoc(url, 'algovault', { useCache: options.useCache });
   if (!content) {
     console.timeEnd('同步耗时');
-    return console.error('WARN: 无法获取算法模板');
+    console.error('ERROR: 无法获取算法模板，未写入任何文件');
+    return false;
+  }
+
+  const sections = splitByH2(content);
+  if (sections.length === 0) {
+    console.timeEnd('同步耗时');
+    console.error('ERROR: 文档中未解析到任何 ## 章节，已跳过写入以避免误删');
+    return false;
   }
 
   const existingFiles = await getExistingFiles();
-  const sections = splitByH2(content);
-  const newFiles = new Set(sections.map(s => s.fileName));
-  
+  const newFiles = new Set(sections.map(s => `${s.baseName}.md`));
+
   const toDelete = [...existingFiles].filter(f => !newFiles.has(f));
   const toWrite = [];
   const skipped = [];
+  const today = todayString();
 
   for (const section of sections) {
-    const filePath = path.join(DOCS_DIR, section.fileName);
-    if (await fileContentEquals(filePath, section.content)) {
-      skipped.push(section.fileName);
+    const fileName = `${section.baseName}.md`;
+    const filePath = path.join(DOCS_DIR, fileName);
+    const createTime = (await readCreateTime(filePath)) || today;
+    const newContent = buildPageContent(section, createTime);
+    if (await fileContentEquals(filePath, newContent)) {
+      skipped.push(fileName);
     } else {
-      toWrite.push(section);
+      toWrite.push({ fileName, content: newContent });
     }
   }
 
@@ -202,10 +243,10 @@ async function syncAlgorithm(url) {
 
   if (toWrite.length > 0) {
     console.log(`\n写入更新的文件 (${toWrite.length}个):`);
-    await Promise.all(toWrite.map(s => {
-      console.log(`  ✓ ${s.fileName}`);
-      return fs.writeFile(path.join(DOCS_DIR, s.fileName), s.content, 'utf-8');
-    }));
+    for (const file of toWrite) {
+      await writeFileAtomic(path.join(DOCS_DIR, file.fileName), file.content);
+      console.log(`  ✓ ${file.fileName}`);
+    }
   }
 
   console.log(`\n共处理 ${sections.length} 个章节`);
@@ -215,24 +256,28 @@ async function syncAlgorithm(url) {
     console.log('✓ 算法模板同步完成');
   }
   console.timeEnd('同步耗时');
+  return true;
 }
 
-async function syncHome(url) {
-  const content = await fetchDoc(url);
-  if (!content) return console.error('WARN: 无法获取首页内容');
+async function syncHome(url, options = {}) {
+  const content = await fetchDoc(url, 'algovault', { useCache: options.useCache });
+  if (!content) {
+    console.error('ERROR: 无法获取首页内容');
+    return false;
+  }
 
   const filePath = path.join(HOME_DIR, 'home.md');
-  const now = new Date();
-  const time = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-  const frontmatter = `---\ntitle: AlgoVault\ncreateTime: ${time}\npermalink: /\n---\n`;
+  const createTime = (await readCreateTime(filePath)) || todayString();
+  const frontmatter = `---\ntitle: AlgoVault\ncreateTime: ${createTime}\npermalink: /\n---\n`;
   const newContent = frontmatter + content;
 
   if (await fileContentEquals(filePath, newContent)) {
     console.log('✓ 首页无变更');
   } else {
-    await fs.writeFile(filePath, newContent, 'utf-8');
+    await writeFileAtomic(filePath, newContent);
     console.log('✓ 首页同步完成');
   }
+  return true;
 }
 
 async function main() {
@@ -241,23 +286,33 @@ async function main() {
 
   const wikiUrl = process.env.FEISHU_WIKI_URL;
   const homeUrl = process.env.FEISHU_HOME_URL;
+  const useCache = process.argv.includes('--cache');
 
-  if (!wikiUrl) return console.error('ERROR: 请配置 FEISHU_WIKI_URL 环境变量');
+  if (!wikiUrl) {
+    console.error('ERROR: 请配置 FEISHU_WIKI_URL 环境变量');
+    process.exitCode = 1;
+    return;
+  }
 
   console.log('同步算法模板...');
-  await syncAlgorithm(wikiUrl);
+  const ok = await syncAlgorithm(wikiUrl, { useCache });
+  if (!ok) process.exitCode = 1;
 
   if (homeUrl) {
     console.log('\n同步首页...');
-    await syncHome(homeUrl);
+    const homeOk = await syncHome(homeUrl, { useCache });
+    if (!homeOk) process.exitCode = 1;
   }
 
   console.log('\n' + '='.repeat(45));
-  console.log('同步完成！');
+  console.log(ok ? '同步完成！' : '同步未完成，请查看上方错误信息');
 }
 
-if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'))) {
-  main().catch(console.error);
+if (process.argv[1] && import.meta.url.toLowerCase() === pathToFileURL(process.argv[1]).href.toLowerCase()) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
 }
 
 export { syncAlgorithm, syncHome };

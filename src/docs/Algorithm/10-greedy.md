@@ -1,7 +1,7 @@
 ---
 title: 十、常用贪心 & 构造
 createTime: 2026/06/06
-permalink: /Algorithm/10-常用贪心--构造/
+permalink: /Algorithm/10-greedy/
 comment: true
 ---
 ## 十、常用贪心 & 构造
