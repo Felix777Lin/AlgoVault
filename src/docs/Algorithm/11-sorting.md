@@ -6,8 +6,26 @@ comment: true
 ---
 ## 十一、排序专题
 
+本节所有排序均为递增排序。对照表如下（K = 关键字取值范围，d = 位数）：
+
+| 算法 | 平均 | 最好 | 最坏 | 空间 | 稳定性 |
+|-|-|-|-|-|-|
+| 直接插入排序 | O(n²) | O(n) | O(n²) | O(1) | 稳定 |
+| 折半插入排序 | O(n²) | O(n²) | O(n²) | O(1) | 稳定 |
+| 希尔排序 | O(n^1.3) | — | O(n²) | O(1) | 不稳定 |
+| 冒泡排序 | O(n²) | O(n) | O(n²) | O(1) | 稳定 |
+| 快速排序 | O(n log n) | O(n log n) | O(n²) | O(log n) | 不稳定 |
+| 简单选择排序 | O(n²) | O(n²) | O(n²) | O(1) | 不稳定 |
+| 堆排序 | O(n log n) | O(n log n) | O(n log n) | O(1) | 不稳定 |
+| 归并排序 | O(n log n) | O(n log n) | O(n log n) | O(n) | 稳定 |
+| 计数排序 | O(n + K) | O(n + K) | O(n + K) | O(K) | 稳定 |
+| 基数排序 | O(d(n + K)) | O(d(n + K)) | O(d(n + K)) | O(n + K) | 稳定 |
+
+> 下标约定：直接插入、冒泡、快速、简单选择、归并、计数使用 0-based 下标；折半插入、希尔、堆排序使用 1-based 下标（`A[0]` 作暂存 / 哨兵），调用时请传入 `A[1..n]`。
+
 ### 直接插入排序
-```cpp
+
+```C++
 // 插入排序函数实现
 void InsertSort(int a[], int n) {
     // 从第二个元素开始进行排序
@@ -22,12 +40,11 @@ void InsertSort(int a[], int n) {
         a[j + 1] = tmp; // 插入tmp到正确位置
     }
 }
-
-
 ```
 
 ### 折半插入排序
-```cpp
+
+```C++
 // 折半插入排序函数
 void InsertSort(int A[], int n) {
     int i, j, low, high, mid;
@@ -51,12 +68,11 @@ void InsertSort(int A[], int n) {
         A[low] = A[0];
     }
 }
-
-
 ```
 
 ### 希尔排序
-```cpp
+
+```C++
 // 希尔排序
 void ShellSort(int A[], int n) {
     int d, i, j;
@@ -77,12 +93,11 @@ void ShellSort(int A[], int n) {
         }
     }
 }
-
-
 ```
 
 ### 冒泡排序
-```cpp
+
+```C++
 // 冒泡排序
 void BubbleSort(int A[], int n) {
     for (int i = 0; i < n - 1; i++) {
@@ -98,12 +113,11 @@ void BubbleSort(int A[], int n) {
             return;
     }
 }
-
-
 ```
 
 ### 快速排序
-```cpp
+
+```C++
 // 用第一个元素将待排序序列划分成左右两个部分
 int Partition(int A[], int low, int high) {
     int pivot = A[low];  // 第一个元素作为枢轴(划分点)
@@ -125,12 +139,11 @@ void QuickSort(int A[], int low, int high) {
         QuickSort(A, pivotpos + 1, high); // 划分右子表
     }
 }
-
-
 ```
 
 ### 简单选择排序
-```cpp
+
+```C++
 //简单选择排序
 void SelectSort(int A[], int n) {
     for (int i = 0; i < n - 1; i++) {  //一共进行 n - 1 趟
@@ -140,12 +153,11 @@ void SelectSort(int A[], int n) {
         if (min != i) swap(A[i], A[min]);
     }
 }
-
-
 ```
 
 ### 堆排序
-```cpp
+
+```C++
 // 建立大根堆
 void BuildMaxHeap(int A[], int len) {
     for (int i = len / 2; i > 0; i--)  // 从后往前调整所有非终端结点
@@ -176,12 +188,11 @@ void HeapSort(int A[], int len) {
         HeadAdjust(A, 1, i - 1);  // 把剩余的待排序元素整理成堆
     }
 }
-
-
 ```
 
 ### 归并排序
-```cpp
+
+```C++
 // 归并操作：将A[low...mid]和A[mid+1...high]归并（合并）
 void Merge(int A[], int low, int mid, int high, int B[]) {
     int i, j, k;
@@ -209,12 +220,11 @@ void MergeSort(int A[], int low, int high, int B[]) {
         Merge(A, low, mid, high, B);      // 归并操作
     }
 }
-
-
 ```
 
 ### 计数排序
-```cpp
+
+```C++
 // 计数排序算法实现
 // A[]: 待排序的原始数组
 // B[]: 排序后输出的数组
@@ -233,43 +243,26 @@ void CountSort(ElemType A[], ElemType B[], int n, int k) {
         C[A[i]] = C[A[i]] - 1;
     }
 }
-
-
 ```
 
 ### 基数排序
-```cpp
-...
 
-
-```
+**待补充**：基数排序 —— 按位稳定分配、LSD 从低位到高位
 
 ### 多路归并排序
-```cpp
-...
 
-
-```
+**待补充**：多路归并排序 —— k 路归并、败者树优化
 
 ### 败者树
-```cpp
-...
 
-
-```
+**待补充**：败者树 —— k 路归并的 O(log k) 比较
 
 ### 置换-选择排序
-```cpp
-...
 
-
-```
+**待补充**：置换-选择排序 —— 外部排序、初始归并段生成
 
 ### 最佳归并树
-```cpp
-...
 
-
-```
+**待补充**：最佳归并树 —— 哈夫曼思想、虚段补齐
 
 ---

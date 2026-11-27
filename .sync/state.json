@@ -1,84 +1,108 @@
 {
-  "lastSectionCount": 13,
-  "lastSyncedAt": "2026-11-27T05:29:34.194Z",
+  "lastSectionCount": 17,
+  "lastSyncedAt": "2026-11-27T05:34:47.946Z",
   "pages": {
+    "general-templates.md": {
+      "title": "通用算法模板",
+      "hash": "a1e8e6f620dc3944f15e62e7d3954514",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
+    },
     "00-tricks.md": {
       "title": "零、编程技巧相关操作",
-      "hash": "32ffb603fe84ee562fa6ed6d455abbe1",
+      "hash": "290feb00948c2c7df5b4fb23026aeefd",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "01-basic-data-structures.md": {
       "title": "一、基础数据结构",
-      "hash": "061c671176c695a65346a9fe681cb045",
+      "hash": "6a7f11436d77086849ae0de10a73db25",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "02-advanced-data-structures.md": {
       "title": "二、高级数据结构",
-      "hash": "1d9c3334f428e49f0a1b0f9f99e56824",
+      "hash": "8033049c370dc887b3ced4251072aa38",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "03-string-algorithms.md": {
       "title": "三、字符串算法",
-      "hash": "6d621b328a525b227327bbfdef0c3733",
+      "hash": "ea82b8cc8d80e409fd9feaa884a97fe6",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "04-number-theory.md": {
       "title": "四、数论",
-      "hash": "85c22a81a29ac070cc4f542f31ec10ef",
+      "hash": "3d280060b2cbba22b402438a758d88c1",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "05-combinatorics.md": {
       "title": "五、组合数学",
-      "hash": "1689806aecf65719119605bc067cd7f2",
+      "hash": "e0009078bb69cf683261a346c5acccc7",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "06-search.md": {
       "title": "六、搜索",
-      "hash": "69c9247c3bfe4f10afe860fd4a5da5c1",
+      "hash": "693e502e4174b40ae76a4754be2de5b6",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "07-dynamic-programming.md": {
       "title": "七、动态规划 DP",
-      "hash": "cb2083c47efff0ed7f55d64d99da3f62",
+      "hash": "5f61ad84d89bc189a1d46823d5922eda",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "08-graph-theory.md": {
       "title": "八、图论",
-      "hash": "4fdd04930fecbff4073fba51714ab91e",
+      "hash": "4af2e714e599f13b7ff3ceb978997705",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "09-computational-geometry.md": {
       "title": "九、计算几何",
-      "hash": "3f53de99d9bfc5a303b1336cb9aa6de1",
+      "hash": "03101208e9e5c1366434b798e1fdcbd3",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "10-greedy.md": {
       "title": "十、常用贪心 & 构造",
-      "hash": "5a4778f74ad6de4ec1b675ddc1233ddb",
+      "hash": "f5db86661c27496b7218ca012cf60ed5",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "11-sorting.md": {
       "title": "十一、排序专题",
-      "hash": "bf4e521fffc904b82458e3db71a0412b",
+      "hash": "3d613facd8f3255d3fffb0903ad41130",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     },
     "12-game-theory.md": {
       "title": "十二、博弈论",
-      "hash": "e1a90f80440eab4603de606441b0920c",
+      "hash": "1df99a635ea4927166a8f089670e0f1d",
       "firstSeenAt": "2026/11/27",
-      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
+    },
+    "13-bit-operations.md": {
+      "title": "十三、位运算专题",
+      "hash": "7540af8652aabacf2a955e59db30efb3",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
+    },
+    "14-big-integer.md": {
+      "title": "十四、高精度专题",
+      "hash": "3927a8f608e8fd2d1a34a033ee18dbdc",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
+    },
+    "appendix.md": {
+      "title": "附录",
+      "hash": "f2dc9ef8c29e37be3991995dd28004df",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:34:47.946Z"
     }
   }
 }

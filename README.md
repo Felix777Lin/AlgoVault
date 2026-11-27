@@ -113,7 +113,7 @@ pnpm install
    同步脚本实际执行的命令为：
 
    ```bash
-   lark-cli docs +fetch --doc "<FEISHU_WIKI_URL>" --format json --profile algovault
+   lark-cli docs +fetch --doc "<FEISHU_WIKI_URL>" --format json --doc-format markdown --profile algovault
    ```
 
 ## 内容同步流程（lark-cli）
@@ -121,11 +121,11 @@ pnpm install
 `pnpm sync:feishu` 执行 `scripts/sync-feishu-cli.js`，流程如下：
 
 1. `dotenv` 从**项目根目录**读取 `.env`，取得 `FEISHU_WIKI_URL` / `FEISHU_HOME_URL`
-2. 调用 `lark-cli docs +fetch` 拉取文档 Markdown（`--format json`，读取 `data.markdown`）
+2. 调用 `lark-cli docs +fetch` 拉取文档 Markdown（`--format json --doc-format markdown`，读取 `data.document.content`，并清除导出残留的 `<title>` / `<readonly-block>` 标签）
 3. 按 `## ` 二级标题把整篇文档拆分为多个章节
 4. 由章节标题生成文件名与永久链接：
    - 标题形如 `三、字符串算法` 时，中文序号转为两位数字，标题文本经 `SLUG_MAP` 映射为英文 slug，得到 `03-string-algorithms.md`
-   - 未命中 `SLUG_MAP` 的标题直接由标题文本生成 slug，可能保留中文（如 `07-动态规划-dp.md`）
+   - 未命中 `SLUG_MAP` 的标题直接由标题文本生成 slug，可能保留中文
 5. 为每个文件生成 Frontmatter：
 
    ```markdown

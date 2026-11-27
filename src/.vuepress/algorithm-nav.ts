@@ -6,6 +6,10 @@ export interface AlgorithmNavItem {
 
 export const algorithmNav: AlgorithmNavItem[] = [
   {
+    "text": "通用算法模板",
+    "link": "/Algorithm/general-templates/"
+  },
+  {
     "text": "零、编程技巧相关操作",
     "link": "/Algorithm/00-tricks/"
   },
@@ -56,5 +60,17 @@ export const algorithmNav: AlgorithmNavItem[] = [
   {
     "text": "十二、博弈论",
     "link": "/Algorithm/12-game-theory/"
+  },
+  {
+    "text": "十三、位运算专题",
+    "link": "/Algorithm/13-bit-operations/"
+  },
+  {
+    "text": "十四、高精度专题",
+    "link": "/Algorithm/14-big-integer/"
+  },
+  {
+    "text": "附录",
+    "link": "/Algorithm/appendix/"
   }
 ]

@@ -36,6 +36,10 @@ const SLUG_MAP = {
   '排序': 'sorting',
   '排序专题': 'sorting',
   '博弈论': 'game-theory',
+  '通用算法模板': 'general-templates',
+  '位运算专题': 'bit-operations',
+  '高精度专题': 'big-integer',
+  '附录': 'appendix',
 };
 
 const execute = (cmd) => new Promise((resolve, reject) => {
@@ -82,6 +86,13 @@ async function writeCache(url, content) {
   } catch {}
 }
 
+// 去掉 lark-cli 导出内容中的文档级残留标签
+function cleanMarkdown(content) {
+  return content
+    .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
+    .replace(/<readonly-block[^>]*><\/readonly-block>\s*/g, '');
+}
+
 async function fetchDoc(url, profile = 'algovault', options = {}) {
   if (options.useCache) {
     const cached = await readCache(url);
@@ -92,9 +103,10 @@ async function fetchDoc(url, profile = 'algovault', options = {}) {
   }
 
   try {
-    const { stdout } = await execute(`lark-cli docs +fetch --doc "${url}" --format json --profile ${profile}`);
+    const { stdout } = await execute(`lark-cli docs +fetch --doc "${url}" --format json --doc-format markdown --profile ${profile}`);
     const result = JSON.parse(stdout);
-    const content = result.ok && result.data?.markdown ? result.data.markdown : null;
+    const raw = result.ok ? (result.data?.markdown ?? result.data?.document?.content) : null;
+    const content = raw ? cleanMarkdown(raw) : null;
     if (content && options.useCache) await writeCache(url, content);
     return content;
   } catch (err) {
