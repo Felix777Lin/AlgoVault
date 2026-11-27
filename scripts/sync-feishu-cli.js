@@ -10,6 +10,11 @@ const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = path.join(ROOT_DIR, '../src/docs/Algorithm');
 const HOME_DIR = path.join(ROOT_DIR, '../src/home');
 const CACHE_DIR = path.join(ROOT_DIR, '../.cache');
+const STATE_PATH = path.join(ROOT_DIR, '../.sync/state.json');
+const TRASH_ROOT = path.join(ROOT_DIR, '../.sync/trash');
+const NAV_FILE = path.join(ROOT_DIR, '../src/.vuepress/algorithm-nav.ts');
+// 章节数骤降时整体阻止删除，避免一次不完整的拉取清空目录
+const MIN_KEEP_RATIO = 0.6;
 
 const CHINESE_NUMBERS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const CHINESE_NUM_MAP = { '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
@@ -196,6 +201,49 @@ async function fileContentEquals(filePath, content) {
   }
 }
 
+async function readState() {
+  try {
+    return JSON.parse(await fs.readFile(STATE_PATH, 'utf-8'));
+  } catch {
+    return { lastSectionCount: 0, pages: {} };
+  }
+}
+
+async function writeState(state) {
+  await fs.mkdir(path.dirname(STATE_PATH), { recursive: true });
+  await writeFileAtomic(STATE_PATH, `${JSON.stringify(state, null, 2)}\n`);
+}
+
+// 纯函数：章节数骤降时阻止删除，只有数量合理或显式 --allow-delete 才允许
+function computeToDelete(existingFiles, newFiles, lastSectionCount, currentSectionCount, allowDelete = false) {
+  const candidates = [...existingFiles].filter(f => !newFiles.has(f));
+  if (candidates.length === 0) return { deletable: [], blocked: [] };
+  const threshold = Math.floor((lastSectionCount || 0) * MIN_KEEP_RATIO);
+  const safe = allowDelete || currentSectionCount >= threshold;
+  return safe ? { deletable: candidates, blocked: [] } : { deletable: [], blocked: candidates };
+}
+
+async function moveToTrash(fileNames) {
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const dir = path.join(TRASH_ROOT, stamp);
+  await fs.mkdir(dir, { recursive: true });
+  for (const name of fileNames) {
+    await fs.rename(path.join(DOCS_DIR, name), path.join(dir, name));
+  }
+  return dir;
+}
+
+function buildNav(sections) {
+  return sections.map(({ title, baseName }) => ({ text: title, link: `/Algorithm/${baseName}/` }));
+}
+
+async function writeNav(nav) {
+  const content = `// 由 scripts/sync-feishu-cli.js 自动生成，请勿手动修改\nexport interface AlgorithmNavItem {\n  text: string\n  link: string\n}\n\nexport const algorithmNav: AlgorithmNavItem[] = ${JSON.stringify(nav, null, 2)}\n`;
+  if (await fileContentEquals(NAV_FILE, content)) return false;
+  await writeFileAtomic(NAV_FILE, content);
+  return true;
+}
+
 async function syncAlgorithm(url, options = {}) {
   console.time('同步耗时');
   const content = options.content !== undefined ? options.content : await fetchDoc(url, 'algovault', { useCache: options.useCache });
@@ -213,9 +261,16 @@ async function syncAlgorithm(url, options = {}) {
   }
 
   const existingFiles = await getExistingFiles();
+  const state = await readState();
   const newFiles = new Set(sections.map(s => `${s.baseName}.md`));
+  const { deletable, blocked } = computeToDelete(
+    existingFiles,
+    newFiles,
+    state.lastSectionCount,
+    sections.length,
+    options.allowDelete === true,
+  );
 
-  const toDelete = [...existingFiles].filter(f => !newFiles.has(f));
   const toWrite = [];
   const skipped = [];
   const today = todayString();
@@ -232,9 +287,16 @@ async function syncAlgorithm(url, options = {}) {
     }
   }
 
-  if (toDelete.length > 0) {
-    console.log(`\n删除已移除的文件 (${toDelete.length}个):`);
-    await Promise.all(toDelete.map(f => fs.unlink(path.join(DOCS_DIR, f)).then(() => console.log(`  - ${f}`))));
+  if (blocked.length > 0) {
+    console.log(`\n已阻止删除 ${blocked.length} 个文件：本次只解析到 ${sections.length} 个章节，低于上次的 ${Math.round(MIN_KEEP_RATIO * 100)}%`);
+    blocked.forEach(f => console.log(`  ⚠ ${f}`));
+    console.log('  确认文档确实删除了这些章节后，可加 --allow-delete 重新执行');
+  }
+
+  if (deletable.length > 0) {
+    const trashDir = await moveToTrash(deletable);
+    console.log(`\n移入回收目录 ${path.relative(ROOT_DIR, trashDir)} (${deletable.length}个):`);
+    deletable.forEach(f => console.log(`  - ${f}`));
   }
 
   if (skipped.length > 0) {
@@ -249,8 +311,24 @@ async function syncAlgorithm(url, options = {}) {
     }
   }
 
+  const navChanged = await writeNav(buildNav(sections));
+
+  // 只有成功写入后才更新状态，失败不会污染对账数据
+  const nowIso = new Date().toISOString();
+  const pages = {};
+  for (const section of sections) {
+    const fileName = `${section.baseName}.md`;
+    pages[fileName] = {
+      title: section.title,
+      hash: md5(section.body),
+      firstSeenAt: state.pages?.[fileName]?.firstSeenAt || today,
+      lastSyncedAt: nowIso,
+    };
+  }
+  await writeState({ lastSectionCount: sections.length, lastSyncedAt: nowIso, pages });
+
   console.log(`\n共处理 ${sections.length} 个章节`);
-  if (toWrite.length === 0 && toDelete.length === 0) {
+  if (toWrite.length === 0 && deletable.length === 0 && blocked.length === 0 && !navChanged) {
     console.log('✓ 无任何变更');
   } else {
     console.log('✓ 算法模板同步完成');
@@ -287,6 +365,7 @@ async function main() {
   const wikiUrl = process.env.FEISHU_WIKI_URL;
   const homeUrl = process.env.FEISHU_HOME_URL;
   const useCache = process.argv.includes('--cache');
+  const allowDelete = process.argv.includes('--allow-delete');
 
   if (!wikiUrl) {
     console.error('ERROR: 请配置 FEISHU_WIKI_URL 环境变量');
@@ -295,7 +374,7 @@ async function main() {
   }
 
   console.log('同步算法模板...');
-  const ok = await syncAlgorithm(wikiUrl, { useCache });
+  const ok = await syncAlgorithm(wikiUrl, { useCache, allowDelete });
   if (!ok) process.exitCode = 1;
 
   if (homeUrl) {
@@ -315,4 +394,4 @@ if (process.argv[1] && import.meta.url.toLowerCase() === pathToFileURL(process.a
   });
 }
 
-export { syncAlgorithm, syncHome };
+export { syncAlgorithm, syncHome, titleToSlug, splitByH2, computeToDelete, readCreateTime };

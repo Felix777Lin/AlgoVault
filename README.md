@@ -169,6 +169,7 @@ pnpm dev:nosync
 | `pnpm build` | `vuepress build src` | 生产构建 |
 | `pnpm clean` | `vuepress clean src` | 清理 VuePress 缓存与临时文件 |
 | `pnpm sync:feishu` | `node scripts/sync-feishu-cli.js` | 仅同步飞书内容 |
+| `pnpm test` | `node --test` | 运行同步脚本的单元测试 |
 
 ## 构建与部署
 
@@ -214,12 +215,12 @@ A: 先确认 Node.js 版本满足 VuePress 2 要求，再执行 `pnpm clean` 清
 - **同步失败会返回非 0 退出码**：`pnpm dev` 捕获失败后会打印警告并使用本地已有内容继续启动
 - **`createTime` 只在首次生成时写入**：后续同步沿用已有文件的创建时间，不会随同步日期变化
 - **lark-cli profile 硬编码**为 `algovault`，无法通过环境变量修改
-- **侧边栏硬编码**在 `config.ts`，新增章节必须手动维护，否则页面可访问但不在侧边栏中
+- **侧边栏自动生成**：同步时生成 `src/.vuepress/algorithm-nav.ts`，由 `config.ts` 引入，新增章节会自动出现在侧边栏，无需手改配置
+- **删除有保护**：`src/docs/Algorithm/` 下匹配 `^\d{2}-.+\.md$` 且本次未生成的文件会被移入 `.sync/trash/<时间戳>/`；当本次解析到的章节数低于上次的 60% 时会整体阻止删除，确认无误后可加 `--allow-delete` 强制执行
+- **同步状态记录在 `.sync/state.json`**：用于记录章节数、每页内容 hash 与首次同步时间
 - **文件名与永久链接可能包含中文**：未在 `SLUG_MAP` 中登记的标题会生成中文 slug，需要在 `SLUG_MAP` 补一条映射
-- **同步具有删除行为**：`src/docs/Algorithm/` 下匹配 `^\d{2}-.+\.md$` 且本次未生成的文件会被删除，手动创建的同名规则文件也会被清理
 - **评论依赖 Giscus 外部服务**：`config.ts` 中固定仓库 `Felix777Lin/AlgoVault`，需仓库公开并安装 giscus App 才能正常加载
 - **`base` 为根路径**：部署到子路径需手动修改
-- **侧边栏文案与文档标题不完全一致**：如侧边栏写作「零、编程技巧」，文档 `title` 为「零、编程技巧相关操作」，两者分别维护
 - `package.json` 未声明 `engines`，Node 版本要求以 VuePress 2 官方文档为准
 
 ## 许可证

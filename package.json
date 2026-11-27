@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.js",
     "dev:nosync": "vuepress dev src --host localhost --clean-cache",
     "build": "vuepress build src",
+    "test": "node --test",
     "clean": "vuepress clean src",
     "sync:feishu": "node scripts/sync-feishu-cli.js"
   },

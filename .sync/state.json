@@ -1,0 +1,84 @@
+{
+  "lastSectionCount": 13,
+  "lastSyncedAt": "2026-11-27T05:29:34.194Z",
+  "pages": {
+    "00-tricks.md": {
+      "title": "零、编程技巧相关操作",
+      "hash": "32ffb603fe84ee562fa6ed6d455abbe1",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "01-basic-data-structures.md": {
+      "title": "一、基础数据结构",
+      "hash": "061c671176c695a65346a9fe681cb045",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "02-advanced-data-structures.md": {
+      "title": "二、高级数据结构",
+      "hash": "1d9c3334f428e49f0a1b0f9f99e56824",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "03-string-algorithms.md": {
+      "title": "三、字符串算法",
+      "hash": "6d621b328a525b227327bbfdef0c3733",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "04-number-theory.md": {
+      "title": "四、数论",
+      "hash": "85c22a81a29ac070cc4f542f31ec10ef",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "05-combinatorics.md": {
+      "title": "五、组合数学",
+      "hash": "1689806aecf65719119605bc067cd7f2",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "06-search.md": {
+      "title": "六、搜索",
+      "hash": "69c9247c3bfe4f10afe860fd4a5da5c1",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "07-dynamic-programming.md": {
+      "title": "七、动态规划 DP",
+      "hash": "cb2083c47efff0ed7f55d64d99da3f62",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "08-graph-theory.md": {
+      "title": "八、图论",
+      "hash": "4fdd04930fecbff4073fba51714ab91e",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "09-computational-geometry.md": {
+      "title": "九、计算几何",
+      "hash": "3f53de99d9bfc5a303b1336cb9aa6de1",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "10-greedy.md": {
+      "title": "十、常用贪心 & 构造",
+      "hash": "5a4778f74ad6de4ec1b675ddc1233ddb",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "11-sorting.md": {
+      "title": "十一、排序专题",
+      "hash": "bf4e521fffc904b82458e3db71a0412b",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    },
+    "12-game-theory.md": {
+      "title": "十二、博弈论",
+      "hash": "e1a90f80440eab4603de606441b0920c",
+      "firstSeenAt": "2026/11/27",
+      "lastSyncedAt": "2026-11-27T05:29:34.194Z"
+    }
+  }
+}
