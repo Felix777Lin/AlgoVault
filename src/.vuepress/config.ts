@@ -1,7 +1,7 @@
 import { viteBundler } from '@vuepress/bundler-vite'
 import { defineUserConfig } from 'vuepress'
 import { plumeTheme } from 'vuepress-theme-plume'
-import { algorithmNav } from './algorithm-nav'
+import { docsNav } from './docs-nav'
 
 interface NavItem {
   text: string
@@ -13,14 +13,9 @@ const navbar: NavItem[] = [
   { text: '算法模板', link: '/Algorithm/00-tricks/' },
 ]
 
-const sidebar = {
-  '/Algorithm/': [
-    {
-      text: '算法模板',
-      items: algorithmNav,
-    },
-  ],
-}
+const sidebar = Object.fromEntries(
+  docsNav.map(group => [group.base, [{ text: group.text, items: group.items }]]),
+)
 
 export default defineUserConfig({
   lang: 'zh-CN',

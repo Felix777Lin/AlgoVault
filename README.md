@@ -92,17 +92,38 @@ pnpm install
 
    在 Windows PowerShell 中可改用 `Copy-Item .env.example .env`。
 
-2. 编辑 `.env`，只填写以下两个变量（**代码仅读取这两个键**）：
+2. 编辑 `.env`，这里只放首页文档（可选，**多文档配置不在这里**）：
 
    ```env
-   # 必填：算法模板文档 URL
-   FEISHU_WIKI_URL=https://your-domain.feishu.cn/wiki/xxxxxxxxxxxxxxxxxxxx
-
    # 可选：首页文档 URL，配置后同步覆盖 src/home/home.md
    FEISHU_HOME_URL=https://your-domain.feishu.cn/wiki/yyyyyyyyyyyyyyyyyyyy
    ```
 
-3. 准备 lark-cli 授权（profile 名必须为 `algovault`，`--profile` 是 lark-cli 的全局参数）：
+3. 在 `scripts/sync.config.json` 中配置要同步的文档，可配置多篇，按数组顺序生成侧边栏分组：
+
+   ```json
+   {
+     "docs": [
+       {
+         "dir": "Algorithm",
+         "nav": "算法模板",
+         "prefix": "/Algorithm/",
+         "url": "https://your-domain.feishu.cn/wiki/xxxxxxxxxxxxxxxxxxxx"
+       }
+     ]
+   }
+   ```
+
+   | 字段 | 说明 |
+   |---|---|
+   | `dir` | 输出目录，相对 `src/docs/`，同时作为状态对账的分组键，需唯一 |
+   | `nav` | 侧边栏分组标题 |
+   | `prefix` | 页面 URL 前缀，需以 `/` 开头和结尾，且全局唯一 |
+   | `url` | 飞书文档地址 |
+
+   新增一篇文档只需追加一个对象。每篇文档写入独立目录，删除保护与状态对账按文档隔离，互不影响。
+
+4. 准备 lark-cli 授权（profile 名必须为 `algovault`，`--profile` 是 lark-cli 的全局参数）：
 
    ```bash
    lark-cli auth login --domain docs --profile algovault
@@ -113,17 +134,17 @@ pnpm install
    同步脚本实际执行的命令为：
 
    ```bash
-   lark-cli docs +fetch --doc "<FEISHU_WIKI_URL>" --format json --doc-format markdown --profile algovault
+   lark-cli docs +fetch --doc "<文档 url>" --format json --doc-format markdown --profile algovault
    ```
 
 ## 内容同步流程（lark-cli）
 
 `pnpm sync:feishu` 执行 `scripts/sync-feishu-cli.js`，流程如下：
 
-1. `dotenv` 从**项目根目录**读取 `.env`，取得 `FEISHU_WIKI_URL` / `FEISHU_HOME_URL`
-2. 调用 `lark-cli docs +fetch` 拉取文档 Markdown（`--format json --doc-format markdown`，读取 `data.document.content`，并清除导出残留的 `<title>` / `<readonly-block>` 标签）
+1. `dotenv` 从**项目根目录**读取 `.env`（仅首页 URL），并从 `scripts/sync.config.json` 读取多文档配置
+2. 对每篇文档调用 `lark-cli docs +fetch` 拉取 Markdown（`--format json --doc-format markdown`，读取 `data.document.content`，并清除导出残留的 `<title>` / `<readonly-block>` 标签）
 3. 按 `## ` 二级标题把整篇文档拆分为多个章节
-4. 由章节标题生成文件名与永久链接：
+4. 由章节标题生成文件名与永久链接，permalink 前缀来自配置中的 `prefix`：
    - 标题形如 `三、字符串算法` 时，中文序号转为两位数字，标题文本经 `SLUG_MAP` 映射为英文 slug，得到 `03-string-algorithms.md`
    - 未命中 `SLUG_MAP` 的标题直接由标题文本生成 slug，可能保留中文
 5. 为每个文件生成 Frontmatter：
@@ -137,14 +158,31 @@ pnpm install
    ---
    ```
 
-6. 与已有文件逐字节比较：内容相同的跳过，不同的重写；`src/docs/Algorithm/` 下匹配 `^\d{2}-.+\.md$` 但本次未生成的文件会被**删除**
-7. 若配置了 `FEISHU_HOME_URL`，则把该文档写入 `src/home/home.md`（Frontmatter 固定为 `title: AlgoVault`、`permalink: /`）
+6. 与已有文件逐字节比较：内容相同的跳过，不同的原子写回；`createTime` 复用旧值
+7. 本次未生成的文件移入 `.sync/trash/<dir>/<时间戳>/` 而不是直接删除；当章节数低于上次的 60% 时阻止删除，需显式加 `--allow-delete` 才会执行
+8. 生成 `src/.vuepress/docs-nav.ts`，`config.ts` 据此自动注册侧边栏，新增章节无需手改导航
+9. 若配置了 `FEISHU_HOME_URL`，则把该文档写入 `src/home/home.md`（Frontmatter 固定为 `title: AlgoVault`、`permalink: /`）
 
 整体链路：
 
 ```text
 飞书文档 → pnpm sync:feishu → 本地 Markdown → VuePress 热更新 → 浏览器刷新
 ```
+
+## 质量校验
+
+```bash
+pnpm check
+```
+
+检查项：
+
+- **配置合法性**：`dir` / `prefix` 唯一且格式正确，`url` 为 http(s) 地址；
+- **导航覆盖**：每个页面都能在 `docs-nav.ts` 中找到，导航条目也都有对应页面；
+- **permalink 一致性**：Frontmatter 的 permalink 必须等于「前缀 + 文件名」，且全局唯一；
+- **站内死链**：Markdown 中以 `/` 开头的链接必须能匹配到已生成页面（图片、压缩包等静态资源除外）。
+
+同步时另有两项强校验：配置不合法直接中止；同一文档内多个章节映射到同一文件名时报错并停止写入，避免相互覆盖。
 
 ## 本地开发
 
@@ -154,7 +192,7 @@ pnpm dev
 
 该命令先执行一次飞书同步，再启动 VuePress 开发服务器（`vuepress dev src --host localhost --clean-cache`）。默认端口为 VuePress 的 8080，脚本未显式指定端口，访问 http://localhost:8080 即可。
 
-未配置 `.env` 时，同步步骤会输出 `ERROR: 请配置 FEISHU_WIKI_URL 环境变量`，随后开发服务器仍会正常启动。只想预览本地内容时可用：
+未配置 `scripts/sync.config.json` 或其中 `docs` 为空时，同步会输出 `ERROR: 同步配置中没有文档…`，随后开发服务器仍会正常启动。只想预览本地内容时可用：
 
 ```bash
 pnpm dev:nosync
@@ -170,6 +208,7 @@ pnpm dev:nosync
 | `pnpm clean` | `vuepress clean src` | 清理 VuePress 缓存与临时文件 |
 | `pnpm sync:feishu` | `node scripts/sync-feishu-cli.js` | 仅同步飞书内容 |
 | `pnpm test` | `node --test` | 运行同步脚本的单元测试 |
+| `pnpm check` | `node scripts/check-docs.js` | 质量校验：配置合法性、导航覆盖、permalink 一致性、站内死链 |
 
 ## 构建与部署
 
@@ -182,14 +221,14 @@ pnpm build
 注意事项：
 
 - `src/.vuepress/config.ts` 中 `base: '/'`，即默认部署在站点根路径；若部署到子路径（如 `https://example.com/algovault/`），需要同步修改 `base`
-- 项目内**没有** CI/CD 或部署配置文件（无 `.github/` 等），具体托管方式未在代码中定义，此处不作推测
+- 项目内**没有** GitHub Actions 等 CI 配置；`vercel.json` 为静态托管部署配置，直接推送到 `master` 即可触发
 
 ## 如何新增或修改算法模板
 
 1. 在飞书文档中编辑内容，使用 `##` 标题新增章节
-2. 运行 `pnpm sync:feishu` 生成对应 Markdown
-3. 若为全新章节，还需在 `src/.vuepress/config.ts` 的 `sidebar['/Algorithm/']` 中手动补一条 `{ text, link }`，因为侧边栏是硬编码的，同步脚本不会自动更新导航
-4. 新增章节若希望得到英文文件名，需要在 `scripts/sync-feishu-cli.js` 的 `SLUG_MAP` 中补充映射
+2. 运行 `pnpm sync:feishu` 生成对应 Markdown，侧边栏与导航会自动更新，无需手改 `config.ts`
+3. 新增章节若希望得到英文文件名，需要在 `scripts/sync-feishu-cli.js` 的 `SLUG_MAP` 中补充映射
+4. 若要新增一整篇文档（而不是章节），在 `scripts/sync.config.json` 的 `docs` 中追加一条 `{ dir, nav, prefix, url }` 即可，脚本会写入独立目录并生成新的侧边栏分组
 
 ## 常见问题
 
@@ -197,9 +236,9 @@ pnpm build
 
 A: 同步脚本通过 `lark-cli docs +fetch` 导出飞书文档内容。不使用飞书同步功能时可以不安装。
 
-### Q: 同步时报 `ERROR: 请配置 FEISHU_WIKI_URL 环境变量`？
+### Q: 同步时报 `ERROR: 同步配置中没有文档` 或无法读取配置？
 
-A: 项目根目录缺少 `.env`，或变量名写错。只支持 `FEISHU_WIKI_URL` 与 `FEISHU_HOME_URL`，`FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`FEISHU_WIKI_TOKEN` 等名字在代码中**没有**任何引用。
+A: 检查 `scripts/sync.config.json` 是否存在、JSON 是否合法、`docs` 数组是否至少有一条。`.env` 现在只用于可选的 `FEISHU_HOME_URL`，`FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`FEISHU_WIKI_TOKEN` 等名字在代码中**没有**任何引用。
 
 ### Q: 同步没有任何输出/内容未更新？
 
@@ -215,9 +254,9 @@ A: 先确认 Node.js 版本满足 VuePress 2 要求，再执行 `pnpm clean` 清
 - **同步失败会返回非 0 退出码**：`pnpm dev` 捕获失败后会打印警告并使用本地已有内容继续启动
 - **`createTime` 只在首次生成时写入**：后续同步沿用已有文件的创建时间，不会随同步日期变化
 - **lark-cli profile 硬编码**为 `algovault`，无法通过环境变量修改
-- **侧边栏自动生成**：同步时生成 `src/.vuepress/algorithm-nav.ts`，由 `config.ts` 引入，新增章节会自动出现在侧边栏，无需手改配置
-- **删除有保护**：`src/docs/Algorithm/` 下匹配 `^\d{2}-.+\.md$` 且本次未生成的文件会被移入 `.sync/trash/<时间戳>/`；当本次解析到的章节数低于上次的 60% 时会整体阻止删除，确认无误后可加 `--allow-delete` 强制执行
-- **同步状态记录在 `.sync/state.json`**：用于记录章节数、每页内容 hash 与首次同步时间
+- **侧边栏自动生成**：同步时生成 `src/.vuepress/docs-nav.ts`（包含全部分组），由 `config.ts` 引入，新增章节或新增文档都会自动出现在侧边栏
+- **删除有保护**：每篇文档自己目录下本次未生成的 `.md` 会移入 `.sync/trash/<dir>/<时间戳>/`；当本次解析到的章节数低于该文档上次的 60% 时会阻止删除，确认无误后可加 `--allow-delete` 强制执行
+- **同步状态记录在 `.sync/state.json`**：按文档分组记录章节数、每页内容 hash 与首次同步时间；从配置中移除的文档会清理其状态，但本地目录只提示不自动删除
 - **文件名与永久链接可能包含中文**：未在 `SLUG_MAP` 中登记的标题会生成中文 slug，需要在 `SLUG_MAP` 补一条映射
 - **评论依赖 Giscus 外部服务**：`config.ts` 中固定仓库 `Felix777Lin/AlgoVault`，需仓库公开并安装 giscus App 才能正常加载
 - **`base` 为根路径**：部署到子路径需手动修改
