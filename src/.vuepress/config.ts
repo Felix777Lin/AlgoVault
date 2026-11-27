@@ -21,7 +21,7 @@ export default defineUserConfig({
   lang: 'zh-CN',
   title: 'AlgoVault',
   description: 'ACM 竞赛 C++ 算法模板库',
-  base: '/',
+  base: '/AlgoVault/',
 
   bundler: viteBundler(),
 

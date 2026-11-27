@@ -220,8 +220,10 @@ pnpm build
 
 注意事项：
 
-- `src/.vuepress/config.ts` 中 `base: '/'`，即默认部署在站点根路径；若部署到子路径（如 `https://example.com/algovault/`），需要同步修改 `base`
-- 项目内**没有** GitHub Actions 等 CI 配置；`vercel.json` 为静态托管部署配置，直接推送到 `master` 即可触发
+- `src/.vuepress/config.ts` 中 `base: '/AlgoVault/'`，对应 GitHub Pages 项目站点地址 `https://felix777lin.github.io/AlgoVault/`；若改为自定义域名或部署到根路径，需同步把 `base` 改回 `/`
+- 部署走 GitHub Pages：推送到 `master` 后由 [deploy.yml](.github/workflows/deploy.yml) 自动执行 `pnpm test` → `pnpm check` → `pnpm build` 并发布 `src/.vuepress/dist`
+- 首次使用需在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**；私有仓库使用 Pages 需要 GitHub Pro，免费账号需将仓库设为公开
+- 仓库内的 `vercel.json` 保留为备用的静态托管配置，未接入自动化流程
 
 ## 如何新增或修改算法模板
 
@@ -259,7 +261,7 @@ A: 先确认 Node.js 版本满足 VuePress 2 要求，再执行 `pnpm clean` 清
 - **同步状态记录在 `.sync/state.json`**：按文档分组记录章节数、每页内容 hash 与首次同步时间；从配置中移除的文档会清理其状态，但本地目录只提示不自动删除
 - **文件名与永久链接可能包含中文**：未在 `SLUG_MAP` 中登记的标题会生成中文 slug，需要在 `SLUG_MAP` 补一条映射
 - **评论依赖 Giscus 外部服务**：`config.ts` 中固定仓库 `Felix777Lin/AlgoVault`，需仓库公开并安装 giscus App 才能正常加载
-- **`base` 为根路径**：部署到子路径需手动修改
+- **`base` 固定为 `/AlgoVault/`**：对应 GitHub Pages 项目站点；改用自定义域名或根路径部署时需同步修改
 - `package.json` 未声明 `engines`，Node 版本要求以 VuePress 2 官方文档为准
 
 ## 许可证
